@@ -1,6 +1,10 @@
 return {
-  "nvim-telescope/telescope.nvim",
-  dependencies = { "nvim-lua/plenary.nvim" },
+  "telescope.nvim",
   cmd = "Telescope",
-  opts = {},
+  -- lua/plugins/lsp.lua requires telescope.builtin from the LspAttach autocmd,
+  -- which lazy.nvim resolved through its module loader.
+  on_require = { "telescope" },
+  after = function()
+    require("telescope").setup({})
+  end,
 }

@@ -1,4 +1,5 @@
 return {
-  "easymotion/vim-easymotion",
-  event = "VeryLazy",
+  "vim-easymotion",
+  -- lazy.nvim's VeryLazy
+  event = "DeferredUIEnter",
 }

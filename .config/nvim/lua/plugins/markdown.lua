@@ -1,3 +1,5 @@
+-- the `build = "cd app && yarn install"` step is done by nixpkgs
 return {
-  { "iamcco/markdown-preview.nvim", build = "cd app && yarn install", ft = "markdown" },
+  "markdown-preview.nvim",
+  ft = "markdown",
 }

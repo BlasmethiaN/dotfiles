@@ -1,5 +1,7 @@
 return {
-  "folke/trouble.nvim",
+  "trouble.nvim",
   cmd = "Trouble",
-  opts = {},
+  after = function()
+    require("trouble").setup({})
+  end,
 }

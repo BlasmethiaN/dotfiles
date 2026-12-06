@@ -1,13 +1,14 @@
+-- The parsers come from nixpkgs (nvim-treesitter.withAllGrammars), so there is
+-- no `ensure_installed` and no `:TSUpdate` build step anymore.
+-- nvim-treesitter-legacy keeps the master-branch API used below.
 return {
-  "nvim-treesitter/nvim-treesitter",
-  build = ":TSUpdate",
-  event = "VeryLazy",
-  opts = {
-    ensure_installed = { "lua", "python", "bash", "javascript", "typescript", "html", "css" },
-    highlight = { enable = true },
-    indent = { enable = true },
-  },
-  config = function(_, opts)
-    require("nvim-treesitter.configs").setup(opts)
+  "nvim-treesitter",
+  -- lazy.nvim's VeryLazy
+  event = "DeferredUIEnter",
+  after = function()
+    require("nvim-treesitter.configs").setup({
+      highlight = { enable = true },
+      indent = { enable = true },
+    })
   end,
 }

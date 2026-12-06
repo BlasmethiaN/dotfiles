@@ -1,4 +1,5 @@
 return {
-  "github/copilot.vim",
-  event = "VeryLazy",
+  "copilot.vim",
+  -- lazy.nvim's VeryLazy
+  event = "DeferredUIEnter",
 }

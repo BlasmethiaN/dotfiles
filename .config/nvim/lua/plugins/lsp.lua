@@ -1,12 +1,10 @@
+-- nvim-lspconfig and fidget.nvim are eager (lazy = false in the old lazy.nvim
+-- spec) and nix puts them in pack/*/start, so lze must not packadd them.
 return {
   {
-    "neovim/nvim-lspconfig",
-    dependencies = {
-      { "j-hui/fidget.nvim", opts = {} },
-      "saghen/blink.cmp", -- Auto-completion capabilities
-    },
-    lazy = false,
-    config = function()
+    "nvim-lspconfig",
+    load = function() end,
+    after = function()
       -- 1. Diagnostics Global Config
       vim.diagnostic.config({
         virtual_text = true,
@@ -118,6 +116,14 @@ return {
         vim.lsp.config(server, opts)
         vim.lsp.enable(server)
       end
+    end,
+  },
+  -- fidget.nvim used to be a dependency of nvim-lspconfig with `opts = {}`
+  {
+    "fidget.nvim",
+    load = function() end,
+    after = function()
+      require("fidget").setup({})
     end,
   },
 }
