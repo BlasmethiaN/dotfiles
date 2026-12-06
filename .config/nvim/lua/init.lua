@@ -18,7 +18,7 @@ local spec_modules = {
   "plugins.easymotion",
   "plugins.copilot",
   "plugins.treesitter",
-  "plugins.cmp",
+  "plugins.general",
   "plugins.autopairs",
   "plugins.autotag",
   "plugins.markdown",
