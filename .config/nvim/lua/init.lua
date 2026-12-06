@@ -17,7 +17,6 @@ local spec_modules = {
   "plugins.which-key",
   "plugins.easymotion",
   "plugins.copilot",
-  "plugins.treesitter",
   "plugins.general",
   "plugins.autopairs",
   "plugins.autotag",
@@ -35,5 +34,9 @@ for _, mod in ipairs(spec_modules) do
 end
 
 require("lze").load(specs)
+
+-- Built-in treesitter: no plugin to load, just the autocmd that starts
+-- highlighting per filetype.
+require("plugins.treesitter")
 
 require("settings")
